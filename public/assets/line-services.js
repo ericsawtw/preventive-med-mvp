@@ -1,0 +1,1 @@
+function goBack(){if(history.length>1)history.back();else location.href='/'}function copyText(id,b){const e=document.getElementById(id);navigator.clipboard.writeText(e.value||e.textContent).then(()=>{const o=b.textContent;b.textContent='已複製';setTimeout(()=>b.textContent=o,1600)})}
