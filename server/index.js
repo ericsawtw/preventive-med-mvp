@@ -18,9 +18,7 @@ if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
 if (!fs.existsSync(membersFile)) fs.writeFileSync(membersFile, '[]');
 if (!fs.existsSync(kbFile)) {
   fs.writeFileSync(kbFile, JSON.stringify([
-    { id: 1, title: '30天代營運方案', content: '每月12支短影音腳本、20篇貼文、1份諮詢話術包、1套SOP。' },
-    { id: 2, title: '客戶成果指標', content: '諮詢到店率、初診成交率、回診率、單客終身價值。' },
-    { id: 3, title: '建議售價', content: '入門 38000/月，標準 68000/月，進階 98000/月。' }
+    { id: 'service-intro', title: 'Erica 預防醫學資訊助手', keywords: ['官方帳號', '用途', '不知道怎麼問'], content: '協助理解睡眠、飲食、運動、代謝與三高、健檢數據、健康老化，以及療程的原理、證據、限制與風險。提供一般健康資訊與問題整理，不代替診斷、處方、預約或緊急醫療。' }
   ], null, 2));
 }
 
@@ -56,9 +54,17 @@ app.get('/api/knowledge', (_, res) => res.json(readJson(kbFile)));
 
 function retrieve(query, docs) {
   const q = query.toLowerCase();
+  const terms = q.split(/[\s，。！？、；：,.!?;:]+/).filter(term => term.length > 1);
   return docs
-    .map(d => ({ ...d, score: (d.title + d.content).toLowerCase().includes(q) ? 1 : 0 }))
+    .map(d => {
+      const haystack = [d.title, d.content, ...(d.keywords || [])].join(' ').toLowerCase();
+      const keywordScore = (d.keywords || []).reduce((n, keyword) => n + (q.includes(keyword.toLowerCase()) ? 3 : 0), 0);
+      const termScore = terms.reduce((n, term) => n + (haystack.includes(term) ? 1 : 0), 0);
+      const score = keywordScore + termScore;
+      return { ...d, score };
+    })
     .sort((a, b) => b.score - a.score)
+    .filter((d, i) => d.score > 0 || i === 0)
     .slice(0, 3);
 }
 
@@ -69,13 +75,13 @@ app.post('/api/ask', async (req, res) => {
 
   if (!process.env.OPENAI_API_KEY) {
     return res.json({
-      answer: `（Demo模式）\n你問：${question}\n\n建議回覆：\n${ctx.map(c => `- ${c.title}：${c.content}`).join('\n')}\n\n下一步：我可以把這段自動轉成客戶提案。`,
+      answer: `先說重點：\n${ctx.map(c => `- ${c.title}：${c.content}`).join('\n')}\n\n你可以接著告訴我最在意的情境、檢驗名稱與單位，或想了解療程的哪一項證據與風險。這是一般健康資訊，不代替診斷或處方。`,
       citations: ctx
     });
   }
 
   try {
-    const prompt = `你是預防醫學診所營運顧問。請用繁中、條列、可執行。\n\n知識庫：\n${ctx.map(c => `${c.title}: ${c.content}`).join('\n')}\n\n使用者問題：${question}`;
+    const prompt = `你是 Erica 預防醫學資訊助手。只根據下方核定知識，用繁體中文直接回答目前問題。回答順序：1. 先說重點；2. 必要的深入說明；3. 證據限制或還缺的資料；4. 2至3個可延伸問題。不得診斷、開藥、保證療效、假稱預約或訊息已送達，也不得提及內部工具、Telegram、SOP、Relay或系統錯誤。若問題涉及胸痛、呼吸困難、意識改變、單側無力等急症，明確建議立即尋求緊急醫療。若知識庫不足，說明目前無法確認，不自行補造。\n\n核定知識：\n${ctx.map(c => `${c.title}: ${c.content}`).join('\n')}\n\n使用者問題：${question}`;
     const r = await fetch('https://api.openai.com/v1/responses', {
       method: 'POST',
       headers: {
