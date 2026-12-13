@@ -4,9 +4,9 @@ window.PM_CONTENT={
     CDC_SLEEP:{title:'About Sleep',publisher:'U.S. Centers for Disease Control and Prevention',year:'2024',url:'https://www.cdc.gov/sleep/about/index.html'},
     AASM_SLEEP:{title:'Recommended Amount of Sleep for a Healthy Adult: A Joint Consensus Statement',publisher:'American Academy of Sleep Medicine / Sleep Research Society',year:'2015',url:'https://doi.org/10.5665/sleep.4716'},
     WHO_ACTIVITY:{title:'WHO Guidelines on Physical Activity and Sedentary Behaviour',publisher:'World Health Organization',year:'2020',url:'https://www.who.int/publications/i/item/9789240015128'},
-    ADA_DIAGNOSIS:{title:'Diabetes Diagnosis & Tests',publisher:'American Diabetes Association',year:'2026 web edition',url:'https://diabetes.org/about-diabetes/diagnosis'},
+    ADA_DIAGNOSIS:{title:'Diabetes Diagnosis & Tests',publisher:'American Diabetes Association',year:'網頁版（存取 2026-12-13）',url:'https://diabetes.org/about-diabetes/diagnosis'},
     DPP:{title:'Reduction in the Incidence of Type 2 Diabetes with Lifestyle Intervention or Metformin',publisher:'Diabetes Prevention Program Research Group, NEJM',year:'2002',url:'https://doi.org/10.1056/NEJMoa012512'},
-    AHA_CHOLESTEROL:{title:'What Is Cholesterol?',publisher:'American Heart Association',year:'2026 web edition',url:'https://www.heart.org/en/health-topics/cholesterol/about-cholesterol'},
+    AHA_CHOLESTEROL:{title:'What Is Cholesterol?',publisher:'American Heart Association',year:'網頁版（存取 2026-12-13）',url:'https://www.heart.org/en/health-topics/cholesterol/about-cholesterol'},
     WHO_CVD:{title:'Cardiovascular diseases (CVDs) fact sheet',publisher:'World Health Organization',year:'2025',url:'https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)'},
     WHO_ICOPE:{title:'Integrated Care for Older People (ICOPE): Guidance for Person-centred Assessment and Pathways in Primary Care',publisher:'World Health Organization',year:'2019',url:'https://www.who.int/publications/i/item/WHO-FWC-ALC-19.1'},
     WHO_HEALTHY_AGEING:{title:'Decade of Healthy Ageing: Baseline Report',publisher:'World Health Organization',year:'2020',url:'https://www.who.int/publications/i/item/9789240017900'}
