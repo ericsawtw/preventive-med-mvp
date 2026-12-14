@@ -1,0 +1,11 @@
+SYNTHETIC HEALTH CHECK REPORT - TEST DATA ONLY
+Exam date: 2026-01-10
+
+Test                         Result      Unit       Reference range      Method
+Fasting glucose (FPG)        108         mg/dL      70-99                Hexokinase
+HbA1c                        5.9         %          4.0-5.6              HPLC
+LDL cholesterol              132         mg/dL      <130                 Direct assay
+ALT                          28          U/L        7-40                 IFCC
+eGFR                         88          mL/min/1.73m2  >=60              CKD-EPI 2021
+
+This document contains no real person or patient data.

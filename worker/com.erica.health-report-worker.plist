@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.erica.health-report-worker</string>
+  <key>ProgramArguments</key><array>
+    <string>/opt/homebrew/bin/node</string>
+    <string>/Users/jasonchen/.openclaw/workspace/main/tasks/line-service-549/deploy-site/worker/health-report-worker.mjs</string>
+  </array>
+  <key>WorkingDirectory</key><string>/Users/jasonchen/.openclaw/workspace/main/tasks/line-service-549/deploy-site</string>
+  <key>EnvironmentVariables</key><dict>
+    <key>PATH</key><string>/Users/jasonchen/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    <key>ERICA_HEALTH_ENDPOINT</key><string>https://preventive-med-mvp.vercel.app/api/worker-queue</string>
+    <key>OPENCLAW_BIN</key><string>/Users/jasonchen/.local/bin/openclaw</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>30</integer>
+  <key>StandardOutPath</key><string>/Users/jasonchen/.openclaw/logs/erica-health-worker.log</string>
+  <key>StandardErrorPath</key><string>/Users/jasonchen/.openclaw/logs/erica-health-worker.error.log</string>
+</dict></plist>
