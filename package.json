@@ -10,7 +10,7 @@
     "build:auth": "esbuild client/report-auth-entry.js --bundle --format=esm --platform=browser --target=es2022 --outfile=public/assets/report-auth-client.js",
     "db:migrate": "node scripts/migrate-health-records.mjs",
     "worker:health": "node worker/health-report-worker.mjs",
-    "test:health": "node --test test/health-*.test.mjs"
+    "test:health": "node --test test/*.test.mjs"
   },
   "dependencies": {
     "@neon/auth": "0.8.2",
