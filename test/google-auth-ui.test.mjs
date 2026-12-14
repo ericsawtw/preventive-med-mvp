@@ -10,4 +10,6 @@ test('health report UI only offers Google authentication', async () => {
   assert.doesNotMatch(html, /type="password"|authPassword|建立私人帳號/);
   assert.match(script, /signIn\.social\(\{provider:'google'/);
   assert.doesNotMatch(script, /signUp\.email|signIn\.email/);
+  assert.match(script, /dz\.onclick=e=>\{if\(e\.target!==fileInput\)fileInput\.click\(\)\}/);
+  assert.doesNotMatch(script, /currentUser\?\$\('reportFiles'\)\.click/);
 });
