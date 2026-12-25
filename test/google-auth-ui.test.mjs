@@ -12,4 +12,9 @@ test('health report UI only offers Google authentication', async () => {
   assert.doesNotMatch(script, /signUp\.email|signIn\.email/);
   assert.match(script, /dz\.onclick=e=>\{if\(e\.target!==fileInput\)fileInput\.click\(\)\}/);
   assert.doesNotMatch(script, /currentUser\?\$\('reportFiles'\)\.click/);
+  assert.match(script, /function ready\(\)\{\$\('analyzeBtn'\)\.disabled=!serviceEnabled\|\|analyzing\}/);
+  assert.match(script, /請先使用 Google 帳號登入，再開始分析/);
+  assert.match(script, /請先填寫這份報告的健檢日期/);
+  assert.match(script, /請先確認已遮蔽身分資料，並勾選隱私同意/);
+  assert.doesNotMatch(script, /serviceEnabled&&currentUser&&selectedFiles\.length/);
 });
