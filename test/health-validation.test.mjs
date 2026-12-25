@@ -31,3 +31,19 @@ test('analysis normalization preserves blank values instead of converting them t
   assert.equal(analysis.findings[0].reference, '');
   assert.equal(analysis.findings[0].status, 'high');
 });
+
+test('upload validator keeps sanitized image processing metadata', () => {
+  const upload = validateUpload({
+    consent: true,
+    examDate: '2026-01-10',
+    files: [{
+      name: 'synthetic.jpg', type: 'image/jpeg', data: 'data:image/jpeg;base64,aGVsbG8=',
+      meta: { original: { width: 4032, height: 3024, bytes: 5_600_000, type: 'image/jpeg' }, processed: { width: 3600, height: 2700, bytes: 999 }, transformed: true }
+    }]
+  });
+  assert.deepEqual(upload.files[0].meta, {
+    original: { width: 4032, height: 3024, bytes: 5_600_000, type: 'image/jpeg' },
+    processed: { width: 3600, height: 2700, bytes: 5, type: 'image/jpeg' },
+    transformed: true
+  });
+});

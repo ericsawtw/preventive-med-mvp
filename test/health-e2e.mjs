@@ -84,11 +84,14 @@ function workerOnce() {
   });
 }
 
-async function completed(token, jobId) {
+async function completed(token, jobId, expectedValues = []) {
   const { response, json } = await api(`/api/report-jobs?id=${jobId}`, token);
   assert.equal(response.status, 200, JSON.stringify(json));
   assert.equal(json.status, 'completed', JSON.stringify(json));
   assert.ok(Array.isArray(json.analysis.findings));
+  assert.ok(json.analysis.findings.length >= 4, 'worker must extract multiple report findings');
+  const values = new Set(json.analysis.findings.map((finding) => String(finding.value)));
+  for (const value of expectedValues) assert.ok(values.has(value), `worker must extract value ${value}`);
   return json;
 }
 
@@ -109,7 +112,7 @@ const userB = await signUp('b');
 
 const firstId = await queue(userA.token, pdfPath, 'application/pdf', '2026-01-10', '合成 PDF 第一次健檢');
 await workerOnce();
-const firstJob = await completed(userA.token, firstId);
+const firstJob = await completed(userA.token, firstId, ['108', '5.9', '132']);
 const firstRecord = await save(userA.token, firstJob);
 
 const crossJob = await api(`/api/report-jobs?id=${firstId}`, userB.token);
@@ -119,7 +122,7 @@ assert.equal(crossDelete.response.status, 404, 'other user must not delete a rec
 
 const secondId = await queue(userA.token, imagePath, 'image/png', '2026-07-10', '合成照片第二次健檢');
 await workerOnce();
-const secondJob = await completed(userA.token, secondId);
+const secondJob = await completed(userA.token, secondId, ['101', '5.7', '119']);
 await save(userA.token, secondJob);
 
 const history = await api('/api/report-records', userA.token);

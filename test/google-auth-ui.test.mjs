@@ -24,4 +24,8 @@ test('health report UI only offers Google authentication', async () => {
   assert.match(html, /rel="external noopener"/);
   assert.match(script, /\$\('lineExternalLink'\)\.hidden=false;\$\('googleSignInBtn'\)\.hidden=true/);
   assert.doesNotMatch(script, /window\.location\.href=.*openExternalBrowser/);
+  assert.doesNotMatch(script, /const max=1800|toDataURL\('image\/jpeg',\.82\)/);
+  assert.match(script, /Math\.min\(3600,Math\.max\(original\.width,original\.height\)\)/);
+  assert.match(script, /file\.type==='image\/jpeg'&&file\.size<=budget/);
+  assert.match(script, /\$\('saveResultBtn'\)\.hidden=!editable\|\|!usable/);
 });

@@ -29,7 +29,22 @@ export function validateUpload(body) {
     return {
       name: text(file.name, 120) || `report-${index + 1}`,
       type: file.type,
-      data: match[2]
+      data: match[2],
+      meta: {
+        original: {
+          width: Number.isInteger(file.meta?.original?.width) ? file.meta.original.width : null,
+          height: Number.isInteger(file.meta?.original?.height) ? file.meta.original.height : null,
+          bytes: Number.isInteger(file.meta?.original?.bytes) ? file.meta.original.bytes : bytes.length,
+          type: acceptedTypes.has(file.meta?.original?.type) ? file.meta.original.type : file.type
+        },
+        processed: {
+          width: Number.isInteger(file.meta?.processed?.width) ? file.meta.processed.width : null,
+          height: Number.isInteger(file.meta?.processed?.height) ? file.meta.processed.height : null,
+          bytes: bytes.length,
+          type: file.type
+        },
+        transformed: file.meta?.transformed === true
+      }
     };
   });
   if (decodedBytes > 4 * 1024 * 1024) fail('檔案處理後超過 4 MB，請縮小後再試。', 413);

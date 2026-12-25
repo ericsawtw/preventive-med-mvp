@@ -108,6 +108,7 @@ async function processJob(job) {
   await mkdir(runtimeRoot, { recursive: true, mode: 0o700 });
   const jobDir = await mkdtemp(path.join(runtimeRoot, 'job-'));
   try {
+    console.log(`${new Date().toISOString()} processing job ${job.id} image-metadata=${JSON.stringify(job.files.map((file) => file.meta || { processed: { bytes: Buffer.from(file.data, 'base64').length, type: file.type } }))}`);
     const names = [];
     for (const [index, file] of job.files.entries()) {
       const name = `report-${String(index + 1).padStart(2, '0')}${extension(file.type)}`;
