@@ -7,7 +7,7 @@ test('health report UI only offers Google authentication', async () => {
   const script = await readFile(new URL('../public/assets/report-guide.js', import.meta.url), 'utf8');
 
   assert.match(html, /使用 Google 帳號繼續/);
-  assert.match(html, /LINE 內建瀏覽器無法完成 Google 登入/);
+  assert.match(html, /LINE 內建瀏覽器與 Safari／Chrome 不共用登入 cookie/);
   assert.doesNotMatch(html, /type="password"|authPassword|建立私人帳號/);
   assert.match(script, /signIn\.social\(\{provider:'google'/);
   assert.doesNotMatch(script, /signUp\.email|signIn\.email/);
@@ -18,7 +18,10 @@ test('health report UI only offers Google authentication', async () => {
   assert.match(script, /請先填寫這份報告的健檢日期/);
   assert.match(script, /請先確認已遮蔽身分資料，並勾選隱私同意/);
   assert.doesNotMatch(script, /serviceEnabled&&currentUser&&selectedFiles\.length/);
-  assert.match(script, /inLineBrowser=\/\\bLine\\\/\/i\.test\(navigator\.userAgent\)/);
-  assert.match(script, /openExternalBrowser=1/);
-  assert.match(script, /if\(inLineBrowser\)return openOutsideLine\(\)/);
+  assert.match(script, /inLineBrowser=.*Line.*test\(navigator\.userAgent\)/);
+  assert.match(html, /openExternalBrowser=1/);
+  assert.match(html, /id="lineExternalLink"/);
+  assert.match(html, /rel="external noopener"/);
+  assert.match(script, /\$\('lineExternalLink'\)\.hidden=false;\$\('googleSignInBtn'\)\.hidden=true/);
+  assert.doesNotMatch(script, /window\.location\.href=.*openExternalBrowser/);
 });
